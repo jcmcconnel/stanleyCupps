@@ -1,0 +1,263 @@
+/* The Hitch-hiker's Guide to the Office: Quest for the Printer */
+:root {
+  --bg: #1a1520;
+  --panel: #2a2235;
+  --panel-border: #6b5a3e;
+  --gold: #d4a84b;
+  --text: #f0e6d3;
+  --muted: #a89880;
+  --accent: #5b9e6f;
+  --danger: #c45c5c;
+  --verb: #3d3550;
+  --verb-active: #5a4a30;
+  --hotspot: rgba(212, 168, 75, 0.15);
+  --hotspot-hover: rgba(212, 168, 75, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-left: 2px solid var(--panel-border);
+  border-right: 2px solid var(--panel-border);
+  background: #120e18;
+}
+
+header.titlebar {
+  background: linear-gradient(180deg, #3a2f1f 0%, #2a2235 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+header.titlebar h1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+header.titlebar .meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #0d0a12;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+#message-bar {
+  min-height: 52px;
+  background: var(--panel);
+  border-top: 2px solid var(--panel-border);
+  border-bottom: 1px solid var(--panel-border);
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+#message-bar .prompt {
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+#ui-row {
+  display: flex;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-top: 1px solid #1a1520;
+  min-height: 120px;
+}
+
+#verbs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-right: 1px solid var(--panel-border);
+  min-width: 110px;
+}
+
+.verb-btn {
+  background: var(--verb);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 2px;
+}
+
+.verb-btn:hover {
+  background: var(--verb-active);
+  border-color: var(--gold);
+}
+
+.verb-btn.active {
+  background: var(--verb-active);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+#inventory-panel {
+  flex: 1;
+  padding: 8px 12px;
+  overflow: hidden;
+}
+
+#inventory-panel h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+#inventory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inv-item {
+  background: #1e1828;
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+  max-width: 180px;
+}
+
+.inv-item:hover {
+  border-color: var(--gold);
+}
+
+.inv-item.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #1a2a20;
+}
+
+#goals-panel {
+  min-width: 180px;
+  padding: 8px 12px;
+  border-left: 1px solid var(--panel-border);
+  font-size: 12px;
+}
+
+#goals-panel h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+#goals-panel li {
+  margin-left: 16px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+#scene-label {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--gold);
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid var(--panel-border);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#cutscene-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 14, 0.88);
+  z-index: 5;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#cutscene-overlay.visible {
+  display: flex;
+}
+
+#cutscene-text {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+#cutscene-hint {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+body.act2-mode #inventory-panel,
+body.act2-mode #verbs .verb-btn[data-verb="pick"],
+body.act2-mode #verbs .verb-btn[data-verb="use"] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+body.act2-mode #inventory {
+  display: none;
+}
+
+footer.hintbar {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px 12px;
+  background: #0d0a12;
+  border-top: 1px solid #1a1520;
+  flex-shrink: 0;
+}

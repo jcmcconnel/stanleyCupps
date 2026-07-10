@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Hitch-hiker's Guide to the Office: Quest for the Printer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="titlebar">
+        <h1 id="game-title">The Hitch-hiker's Guide to the Office: Quest for the Printer</h1>
+        <div class="meta">
+          <span id="phase-label">Intro</span>
+          · Stanley Cupps · Aurorabis Ventures
+        </div>
+      </header>
+
+      <div id="stage-wrap">
+        <div id="scene-label">Introduction</div>
+        <canvas id="game-canvas" width="800" height="420"></canvas>
+        <div id="cutscene-overlay" class="visible">
+          <div id="cutscene-text"></div>
+          <div id="cutscene-hint">Click or press Space / Enter to continue</div>
+        </div>
+      </div>
+
+      <div id="message-bar"><span class="prompt">&gt;</span> Loading…</div>
+
+      <div id="ui-row">
+        <div id="verbs">
+          <button type="button" class="verb-btn active" data-verb="walk">Walk</button>
+          <button type="button" class="verb-btn" data-verb="look">Look</button>
+          <button type="button" class="verb-btn" data-verb="pick">Pick up</button>
+          <button type="button" class="verb-btn" data-verb="use">Use</button>
+          <button type="button" class="verb-btn" data-verb="talk">Talk to</button>
+          <button type="button" class="verb-btn" id="btn-return" style="display: none; margin-top: 8px; border-color: #5b9e6f">
+            Return to Office
+          </button>
+        </div>
+        <div id="inventory-panel">
+          <h2>Inventory</h2>
+          <div id="inventory"></div>
+        </div>
+        <div id="goals-panel">
+          <h2>Intern Goals</h2>
+          <ol>
+            <li>Find a printer</li>
+            <li>Print the report</li>
+            <li>Find the CEO</li>
+          </ol>
+        </div>
+      </div>
+
+      <footer class="hintbar">
+        LucasArts-style point-and-click · Select a verb, then click a hotspot · Select inventory, then Use on a target · Act 2: cross only when WALK is lit
+      </footer>
+    </div>
+
+    <script src="game/content.js"></script>
+    <script src="game/engine.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

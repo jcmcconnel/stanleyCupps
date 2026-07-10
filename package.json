@@ -1,0 +1,16 @@
+{
+  "name": "hitchhikers-guide-to-the-office",
+  "version": "1.0.0",
+  "description": "The Hitch-hiker's Guide to the Office: Quest for the Printer — a LucasArts-style point-and-click adventure",
+  "main": "game/engine.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.js",
+    "test:act1": "node tests/run-tests.js act1",
+    "test:act2": "node tests/run-tests.js act2",
+    "test:act3": "node tests/run-tests.js act3"
+  },
+  "keywords": ["adventure", "point-and-click", "lucasarts"],
+  "author": "Stanley Cupps Project",
+  "license": "MIT"
+}
